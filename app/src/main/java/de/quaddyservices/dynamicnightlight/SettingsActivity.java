@@ -1,21 +1,19 @@
 package de.quaddyservices.dynamicnightlight;
 
-import android.os.Build;
 import android.os.Bundle;
-import android.preference.PreferenceActivity;
 import android.util.Log;
 import android.view.MenuItem;
-import android.widget.Toolbar;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 /**
  * http://developer.android.com/guide/topics/ui/settings.html
  *
- *
  */
-public class SettingsActivity extends PreferenceActivity {
+public class SettingsActivity extends AppCompatActivity {
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
-
 		super.onCreate(savedInstanceState);
 		Log.i(getClass().getName(), "onCreate");
 
@@ -23,19 +21,19 @@ public class SettingsActivity extends PreferenceActivity {
 
 		Toolbar toolbar = findViewById(R.id.toolbar);
 		if (toolbar != null) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                setActionBar(toolbar);
-            }
-        }
-		if (getActionBar() != null) {
-			getActionBar().setDisplayHomeAsUpEnabled(true);
-			getActionBar().setTitle(R.string.options);
+			setSupportActionBar(toolbar);
+		}
+		ActionBar actionBar = getSupportActionBar();
+		if (actionBar != null) {
+			actionBar.setDisplayHomeAsUpEnabled(true);
+			actionBar.setTitle(R.string.options);
 		}
 
 		// Display the fragment as the main content.
-		getFragmentManager().beginTransaction()
-				.replace(R.id.preference_container, new SettingsFragment()).commit();
-
+		if (savedInstanceState == null) {
+			getSupportFragmentManager().beginTransaction()
+					.replace(R.id.preference_container, new SettingsFragment()).commit();
+		}
 	}
 
 	@Override

@@ -2,10 +2,10 @@ package de.quaddyservices.dynamicnightlight.util;
 
 import android.content.Context;
 import android.os.Build;
-import android.preference.ListPreference;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.util.Log;
+import androidx.preference.ListPreference;
 
 /**
  * http://stackoverflow.com/questions/10119852/listpreferences-summary-text-is-not-updated-automatically-whenever-there-is-cha
@@ -14,6 +14,16 @@ import android.util.Log;
  *
  */
 public class ListPreferenceCompat extends ListPreference {
+
+	public ListPreferenceCompat(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
+		super(context, attrs, defStyleAttr, defStyleRes);
+		Log.d(getClass().getName(), "attrs=" + attrs);
+	}
+
+	public ListPreferenceCompat(Context context, AttributeSet attrs, int defStyleAttr) {
+		super(context, attrs, defStyleAttr);
+		Log.d(getClass().getName(), "attrs=" + attrs);
+	}
 
 	public ListPreferenceCompat(Context context, AttributeSet attrs) {
 		super(context, attrs);
