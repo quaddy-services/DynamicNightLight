@@ -22,7 +22,8 @@ android {
         // Android 9 = 28
         // Android 13 = 33
         // Android 16 = 36
-        targetSdk = 36
+        // Android 37
+        targetSdk = 37
         versionCode code
         versionName "2.1."+code
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
