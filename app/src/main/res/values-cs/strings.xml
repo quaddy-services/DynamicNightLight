@@ -13,4 +13,6 @@
 	<string name="options">Nastavení</string>
 	<string name="pref_showSeconds">Show sekundy</string>
 	<string name="pref_showSeconds_summ">Ukázat sekund používá více CPU.</string>
+	<string name="HowToStartSettings">Dlouhým klepnutím\ntevřete nastavení</string>
+
 </resources>

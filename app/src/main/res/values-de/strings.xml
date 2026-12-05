@@ -4,7 +4,7 @@
 	<string name="clockInitialText">17:55</string>
     <string name="exitButton">Schließen</string>
 	<string name="PowerOn">Stromkabel ist angeschlossen.</string>
-	<string name="PowerOff">KEIN Strom angeschlossen!\nStrom anschließen, damit Anzeige an bleibt.</string>
+	<string name="PowerOff">KEIN Strom angeschlossen!\nAnzeige geht aus.</string>
 	<string name="KeepOnEvenOnBattery">Bildschrim aktiv!\nEinstellungen ändern,\ndamit Anzeige bei Batteriemodus aus geht.</string>
 	<string name="pref_brightness">Max. Helligkeit</string>
 	<string name="pref_ignoreBattery">AN mit Batterie</string>
@@ -12,4 +12,5 @@
 		<string name="options">Einstellungen</string>
 	<string name="pref_showSeconds">Sekunden anzeigen</string>
 	<string name="pref_showSeconds_summ">Sekundenanzeige benötigt etwas mehr CPU.</string>
+	<string name="HowToStartSettings">Lange tippen,\num Einstellungen zu öffnen.</string>
 </resources>

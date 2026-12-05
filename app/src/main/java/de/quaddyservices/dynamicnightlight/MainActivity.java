@@ -52,6 +52,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 switchToFullscreen();
+                showSettingsInfo();
             }
         });
         contentView.setOnLongClickListener(new View.OnLongClickListener() {
@@ -73,6 +74,12 @@ public class MainActivity extends AppCompatActivity {
                 startActivityForResult(intent, SETTINGS_STARTED);
             }
         });
+    }
+
+    private void showSettingsInfo() {
+        String tempHowToStartSettings = getResources().getString(R.string.HowToStartSettings);
+        Toast.makeText(this, tempHowToStartSettings, Toast.LENGTH_LONG).show();
+
     }
 
     /**
