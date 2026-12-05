@@ -29,9 +29,10 @@ android {
     }
      buildTypes {
         release {
-            minifyEnabled true
-            shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // https://developer.android.com/topic/performance/app-optimization/enable-app-optimization?hl=de
+            optimization {
+                enable = true // Enables code and resource optimizations.
+            }
         }
     }
     namespace 'de.quaddyservices.dynamicnightlight'
