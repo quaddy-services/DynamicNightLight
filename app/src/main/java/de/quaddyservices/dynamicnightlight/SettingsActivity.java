@@ -19,10 +19,11 @@ public class SettingsActivity extends AppCompatActivity {
 
 		setContentView(R.layout.activity_settings);
 
-		Toolbar toolbar = findViewById(R.id.toolbar);
-		if (toolbar != null) {
-			setSupportActionBar(toolbar);
-		}
+//		Toolbar toolbar = findViewById(R.id.toolbar);
+//		if (toolbar != null) {
+//			//   Caused by: java.lang.IllegalStateException: This Activity already has an action bar supplied by the window decor. Do not request Window.FEATURE_SUPPORT_ACTION_BAR and set windowActionBar to false in your theme to use a Toolbar instead.//
+//			setSupportActionBar(toolbar);
+//		}
 		ActionBar actionBar = getSupportActionBar();
 		if (actionBar != null) {
 			actionBar.setDisplayHomeAsUpEnabled(true);
