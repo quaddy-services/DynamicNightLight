@@ -35,7 +35,6 @@ public class MainActivity extends AppCompatActivity {
 
     private long nextCheckBattery = 0;
     private Timer timer;
-    private CoordinatorLayout.Behavior behavior;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
