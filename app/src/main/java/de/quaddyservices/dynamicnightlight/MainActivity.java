@@ -11,6 +11,8 @@ import android.os.Bundle;
 import android.os.Handler;
 import androidx.preference.PreferenceManager;
 import android.provider.Settings;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import android.text.format.DateFormat;
@@ -32,6 +34,14 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 public class MainActivity extends AppCompatActivity {
+
+    private final ActivityResultLauncher<Intent> settingsLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                nextCheckBattery = 0;
+                checkBattery();
+            }
+    );
 
     private long nextCheckBattery = 0;
     private Timer timer;
@@ -60,7 +70,7 @@ public class MainActivity extends AppCompatActivity {
             public boolean onLongClick(View v) {
                 Log.i(getClass().getName(), "onLongClick:" + this);
                 Intent intent = new Intent(MainActivity.this, SettingsActivity.class);
-                startActivityForResult(intent, SETTINGS_STARTED);
+                settingsLauncher.launch(intent);
                 return true;
             }
         });
@@ -70,7 +80,7 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View view) {
                 Log.i(getClass().getName(), "onClick buttonTopRight:" + this);
                 Intent intent = new Intent(MainActivity.this, SettingsActivity.class);
-                startActivityForResult(intent, SETTINGS_STARTED);
+                settingsLauncher.launch(intent);
             }
         });
     }
@@ -317,8 +327,6 @@ public class MainActivity extends AppCompatActivity {
         return true;
     }
 
-    private static final int SETTINGS_STARTED = 334;
-
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         // Handle action bar item clicks here. The action bar will
@@ -329,21 +337,12 @@ public class MainActivity extends AppCompatActivity {
         //noinspection SimplifiableIfStatement
         if (id == R.id.options) {
             Intent intent = new Intent(this, SettingsActivity.class);
-            startActivityForResult(intent, SETTINGS_STARTED);
+            settingsLauncher.launch(intent);
 
             return true;
         }
 
         return super.onOptionsItemSelected(item);
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == SETTINGS_STARTED) {
-            nextCheckBattery = 0;
-            checkBattery();
-        }
     }
 
     private void checkBattery() {
