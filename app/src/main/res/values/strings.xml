@@ -4,7 +4,7 @@
     <string name="exitButton">Exit</string>
     <string name="clockInitialText">17:55</string>
     <string name="PowerOn">Power is available.</string>
-    <string name="PowerOff">Power NOT attached!\nAttach power source to keep display on.</string>
+    <string name="PowerOff">Power NOT attached!\nDisplay switches off.</string>
     <string name="KeepOnEvenOnBattery">Always ON!\nChange settings to dim display on battery.</string>
     <string name="pref_brightness">Max. Brightness</string>
      <string name="pref_ignoreBattery">ON with battery</string>
